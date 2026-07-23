@@ -1,0 +1,15 @@
+# dependencies (vendor/ 는 커밋합니다 — 오프라인 동작용)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+*.swp
+
+# logs
+*.log
+npm-debug.log*

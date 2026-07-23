@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="JTBC 「장르만 여의도」 팬메이드 3D 축구게임 — 장르만 FC vs 여의도 유나이티드">
+<title>장르만 여의도컵 ⚽ | 3D 축구</title>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./css/style.css">
+<!-- Three.js 를 로컬 vendor 로 연결 (빌드 도구·인터넷 불필요) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- ===== HUD ===== -->
+<div id="hud" class="hidden">
+  <div id="scoreboard">
+    <span class="tn a">장르만 FC</span><span class="sc" id="scA">0</span>
+    <span class="colon">:</span>
+    <span class="sc" id="scB">0</span><span class="tn b">여의도 UTD</span>
+    <span class="tm" id="clock">03:00</span>
+  </div>
+</div>
+<div id="curPlayer" class="hidden">⚽ 정영진</div>
+<div id="skillChip" class="hidden">SKILL 준비완료 (Shift)</div>
+<div id="ticker" class="hidden">
+  <div class="badge">LIVE · 장르만 여의도</div>
+  <div id="tickerText"><b>백다혜</b> 여의도 그라운드에서 생중계로 인사드립니다!</div>
+</div>
+<div id="bigMsg"><div class="t1" id="bm1">GOAL!</div><div class="t2" id="bm2"></div></div>
+
+<!-- ===== 터치 UI ===== -->
+<div id="touchUI">
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <div class="tbtn" id="btnShoot">슛</div>
+  <div class="tbtn" id="btnPass">패스</div>
+  <div class="tbtn" id="btnSkill">스킬</div>
+</div>
+
+<!-- ===== 메뉴 ===== -->
+<div id="menu" class="overlay">
+  <span class="live-badge">LIVE 특집</span>
+  <h1>장르만 <span class="pink">여의도컵</span> ⚽</h1>
+  <div class="sub">정치는 잠시 접어두고, 오늘 장르는 <b class="hl">축구</b>다!<br>장르만 크루가 여의도 국회 앞 특설구장에서 '여의도 유나이티드'와 맞붙는다.</div>
+  <div class="vs-banner">
+    <span class="team t0">장르만 FC</span><span class="vs">VS</span><span class="team t1">여의도 유나이티드</span>
+  </div>
+  <div class="cards" id="castCards"></div>
+  <div class="bench">🎙 중계석 : <b>백다혜 아나운서</b> · 해설 <b>김준일 평론가</b> · 데이터 분석 <b>채윤경 기자</b></div>
+  <div class="controls-box">
+    <b>이동</b> 방향키 / WASD &nbsp;·&nbsp; <b>슛</b> Space &nbsp;·&nbsp; <b>패스</b> X &nbsp;·&nbsp; <b>선수 교체</b> C &nbsp;·&nbsp; <b>고유 스킬</b> Shift<br>
+    모바일은 화면의 가상 조이스틱 &amp; 버튼 사용 · 공을 잡은 선수가 자동으로 조작 대상이 됩니다
+  </div>
+  <button id="startBtn">🏟️ 경기 시작 (킥오프)</button>
+  <div class="foot">JTBC 유튜브 「장르만 여의도」 팬메이드 게임 · 전·후반 없이 3분 단판 승부<br>마우스복싱 대신 오늘은 정정당당 발싸움!</div>
+</div>
+
+<!-- ===== 종료 ===== -->
+<div id="endScreen" class="overlay hidden">
+  <span class="live-badge">경기 종료</span>
+  <h2 id="endTitle">경기 종료!</h2>
+  <div id="endScore">0 : 0</div>
+  <div id="endComment"></div>
+  <div class="poll">
+    <div class="pt">📊 세심한 여론조사 — "재경기를 원하십니까?"</div>
+    <div class="bar"><div class="fill" id="pollFill"></div></div>
+    <div class="pl"><span>그렇다</span><span id="pollPct">0%</span></div>
+  </div>
+  <button id="againBtn">🔁 재경기 (여론 수렴 완료)</button>
+</div>
+
+<!-- 로딩 안내 (모듈 미지원/파일 직접 열기 대비) -->
+<noscript><p style="color:#fff;text-align:center;margin-top:40px;">이 게임은 JavaScript가 필요합니다.</p></noscript>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
